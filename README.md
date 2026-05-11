@@ -50,7 +50,7 @@ The application will be accessible at `http://127.0.0.1:5000`.
 ## 📂 Project Structure
 
 ```text
-bird_repellent_system/
+avianguard/
 ├── app.py              # Main Flask entry point & routes
 ├── video_processor.py  # Core video stream & detection loop
 ├── detection.py        # YOLOv8 & ByteTrack tracking logic
@@ -77,12 +77,6 @@ bird_repellent_system/
 3. **Trigger**: If a bird is detected for more than 5 consecutive frames, the `alarm_system` triggers a localized audio repellent.
 4. **Log**: Every verified intrusion is logged to `logs/detections.csv` with timestamp, species, and confidence details.
 5. **Visualize**: The dashboard fetches the CSV data and renders real-time analytics for the grower to review.
-
----
-
-## 🛡️ License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
