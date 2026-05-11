@@ -80,4 +80,11 @@ avianguard/
 
 ---
 
+## 🚀 Future Scope
+
+AvianGuard is designed as a foundation for smarter AI-driven agricultural systems.  
+Future improvements could include live CCTV integration, drone-based field monitoring, cloud analytics, mobile alerts, and advanced species behavior prediction to help farmers respond faster and reduce crop loss more efficiently.
+
+---
+
 *Safeguarding the future of farming with intelligent vision.* 🌾✨
