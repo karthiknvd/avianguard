@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card" style="padding: 2rem;">
+    <h2 style="margin-bottom: 1.5rem;">Live Detection Feed</h2>
+    <div class="video-wrapper">
+        <img src="{{ url_for('video_feed', filename=filename) }}" alt="Video Stream">
+    </div>
+    <div style="margin-top: 2rem;">
+        <a href="/analysis" class="btn" style="text-decoration: none; display: inline-block; width: auto;">View Analysis
+            Dashboard</a>
+    </div>
+</div>
+{% endblock %}

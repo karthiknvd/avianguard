@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="width: 100%;">
+    <h1 style="margin-bottom: 2rem; text-align: left;">Activity Analysis</h1>
+
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <span class="stat-title">Total Birds Detected</span>
+            <span class="stat-value" id="val-total">0</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-title">Alarms Triggered</span>
+            <span class="stat-value danger" id="val-alarms">0</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-title">Peak Activity Time</span>
+            <span class="stat-value" id="val-peak" style="font-size: 1.8rem; margin-top: 8px;">N/A</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-title">Most Common Species</span>
+            <span class="stat-value" id="val-common" style="font-size: 1.8rem; margin-top: 8px;">N/A</span>
+        </div>
+    </div>
+
+    <div class="charts-container">
+        <div class="chart-box">
+            <h3 style="margin-bottom: 1rem; color: var(--text-muted);">Species Distribution</h3>
+            <canvas id="speciesChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h3 style="margin-bottom: 1rem; color: var(--text-muted);">Activity Timeline</h3>
+            <canvas id="timelineChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    let speciesChartInst = null;
+    let timelineChartInst = null;
+
+    async function fetchStats() {
+        try {
+            const res = await fetch('/api/analysis');
+            const data = await res.json();
+
+            document.getElementById('val-total').textContent = data.total_birds;
+            document.getElementById('val-alarms').textContent = data.alarms;
+            document.getElementById('val-peak').textContent = data.peak_time;
+
+            const speciesKeys = Object.keys(data.species_counts);
+            if (speciesKeys.length > 0) {
+                const mostCommon = speciesKeys.reduce((a, b) => data.species_counts[a] > data.species_counts[b] ? a : b);
+                document.getElementById('val-common').textContent = mostCommon;
+            } else {
+                document.getElementById('val-common').textContent = 'N/A';
+            }
+
+            const ctxSpecies = document.getElementById('speciesChart').getContext('2d');
+            if (speciesChartInst) { speciesChartInst.destroy(); }
+            speciesChartInst = new Chart(ctxSpecies, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(data.species_counts),
+                    datasets: [{
+                        label: 'Detections',
+                        data: Object.values(data.species_counts),
+                        backgroundColor: '#38bdf8',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const ctxTimeline = document.getElementById('timelineChart').getContext('2d');
+            if (timelineChartInst) { timelineChartInst.destroy(); }
+            timelineChartInst = new Chart(ctxTimeline, {
+                type: 'line',
+                data: {
+                    labels: data.timeline_labels,
+                    datasets: [{
+                        label: 'Events Logged',
+                        data: data.timeline_data,
+                        borderColor: '#f43f5e',
+                        tension: 0.4,
+                        fill: true,
+                        backgroundColor: 'rgba(244, 63, 94, 0.1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    fetchStats();
+    setInterval(fetchStats, 5000);
+</script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content glass-card">
+        <div class="hero-badges">
+            <span class="badge">v2.0 Released</span>
+            <span class="badge highlight">YOLOv8 Powered</span>
+        </div>
+        
+        <h1 class="hero-title">Protect Your Harvest with <span>AI Precision</span></h1>
+        
+        <p class="subtitle">
+            AvianGuard utilizes state-of-the-art computer vision to detect intruding birds in real-time. 
+            Automate alarms, track species, and safeguard your agricultural yield autonomously.
+        </p>
+
+        <form action="/upload" method="post" enctype="multipart/form-data" class="upload-container align-center">
+            <div class="file-drop-area">
+                <div class="drop-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <div class="drop-text">
+                    <h3>Upload Farm Video</h3>
+                    <p>Drag and drop or click to browse</p>
+                </div>
+                <input type="file" name="video" class="file-input-hidden" accept="video/*" required id="video-upload" onchange="updateFileName(this)">
+            </div>
+            <p id="file-name-display" class="file-name-display">No file selected</p>
+            <button type="submit" class="btn btn-glow">Launch Analysis <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+        </form>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="feature-card glass-card">
+        <div class="feature-icon" style="background: rgba(56, 189, 248, 0.1); color: var(--primary);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h3>Live Detection</h3>
+        <p>Continuous AI monitoring with YOLOv8 & specific ByteTrack tracking ensuring frame-by-frame accuracy.</p>
+    </div>
+    
+    <div class="feature-card glass-card">
+        <div class="feature-icon" style="background: rgba(244, 63, 94, 0.1); color: var(--accent);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><path d="M18 8a6 6 0 0 0-9.33-5"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        </div>
+        <h3>Smart Alarms</h3>
+        <p>Filter out noise and false positives. Alarms trigger only on verified, persistent avian threats.</p>
+    </div>
+    
+    <div class="feature-card glass-card">
+        <div class="feature-icon" style="background: rgba(168, 85, 247, 0.1); color: #a855f7;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <h3>Deep Analytics</h3>
+        <p>Log species, intrusion times, and visualize patterns over time on your dashboard.</p>
+    </div>
+</div>
+
+<script>
+    function updateFileName(input) {
+        const display = document.getElementById('file-name-display');
+        if (input.files && input.files.length > 0) {
+            display.textContent = input.files[0].name;
+            display.style.color = 'var(--primary)';
+        } else {
+            display.textContent = 'No file selected';
+            display.style.color = 'var(--text-muted)';
+        }
+    }
+</script>
+{% endblock %}
